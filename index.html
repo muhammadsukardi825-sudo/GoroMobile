@@ -3,36 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>App Koperasi Goro - Smart System V2</title>
+    <title>App Koperasi Goro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <style>
-        body { background-color: #f2f5f4; font-family: 'Segoe UI', sans-serif; padding-top: 210px; padding-bottom: 50px; }
+        body { background-color: #f2f5f4; font-family: sans-serif; padding-top: 180px; padding-bottom: 30px; }
         .fixed-top-container { position: fixed; top: 0; left: 0; right: 0; z-index: 1030; background-color: #f2f5f4; }
-        .header-app { 
-            background: linear-gradient(135deg, #1a5c2e, #28a745); 
-            color: white; padding: 15px 10px; border-radius: 0 0 25px 25px;
-            text-align: center; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
-        .logo-img { width: 70px; height: 70px; margin-bottom: 5px; object-fit: contain; }
-        .header-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 0; }
-        .marquee-container { background: #fff; border-bottom: 1px solid #ddd; padding: 4px 0; }
-        .marquee-text { color: #1a5c2e; font-size: 0.8rem; font-weight: 700; }
-        .card-finance { border: none; border-radius: 20px; background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.08); overflow: hidden; }
-        .main-balance { background: #f8fff9; padding: 12px; border-bottom: 1px solid #eee; }
-        .val-lg { font-size: 1.5rem; font-weight: 800; color: #1a5c2e; margin: 0; }
-        .stok-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 20px; }
-        .stok-card { background: white; padding: 12px; border-radius: 12px; border-left: 4px solid #1a5c2e; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-        .stok-nama { font-size: 0.75rem; font-weight: 600; color: #444; height: 32px; display: flex; align-items: center; justify-content: center; text-align: center;}
-        .stok-angka { font-size: 1.1rem; font-weight: 800; color: #1a5c2e; text-align: center; margin:0;}
-        #adminFormSection { position: relative; }
-        .lock-overlay {
-            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(255,255,255,0.9); z-index: 10;
-            display: flex; flex-direction: column; align-items: center; justify-content: center;
-            border-radius: 20px; border: 2px dashed #28a745;
-        }
-        .btn-goro { background-color: #1a5c2e; color: white; border-radius: 12px; font-weight: 700; padding: 12px; border: none; width: 100%; }
+        .header-app { background: linear-gradient(135deg, #1a5c2e, #28a745); color: white; padding: 10px; border-radius: 0 0 20px 20px; text-align: center; }
+        .logo-img { width: 50px; height: 50px; }
+        .card-finance { border-radius: 15px; background: white; box-shadow: 0 4px 10px rgba(0,0,0,0.05); margin: 10px; }
+        .stok-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; }
+        .stok-card { background: white; padding: 10px; border-radius: 10px; border-left: 4px solid #1a5c2e; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .btn-goro { background-color: #1a5c2e; color: white; border-radius: 10px; font-weight: bold; width: 100%; padding: 10px; border: none; }
         #loader { display: none; }
     </style>
 </head>
@@ -41,164 +23,106 @@
 <div class="fixed-top-container">
     <div class="header-app">
         <img src="https://i.postimg.cc/MHZCjGkK/IMG-20260402-001354-removebg-preview.png" alt="Logo" class="logo-img">
-        <h1 class="header-title">KOPERASI GOTONG ROYONG</h1>
+        <h5 class="mb-0">KOPERASI GOTONG ROYONG</h5>
     </div>
-    <div class="marquee-container">
-        <marquee class="marquee-text" id="marqueeStatus">Menghubungkan ke Database...</marquee>
+    <div class="card card-finance text-center p-2">
+        <p class="small text-muted mb-0">Saldo Kas</p>
+        <h3 id="saldoKas" class="fw-bold text-success">Rp 0</h3>
     </div>
 </div>
 
 <div class="container">
-    <div class="card card-finance mb-4 text-center">
-        <div class="main-balance">
-            <p class="small text-muted mb-0">Total Saldo Kas</p>
-            <h2 class="val-lg" id="saldoKas">Rp 0</h2>
-        </div>
-        <div class="row p-2 g-0">
-            <div class="col-6 border-end"><p class="small mb-0">Status Sistem</p><p class="fw-bold text-success mb-0">AKTIF</p></div>
-            <div class="col-6">
-                <button class="btn btn-sm btn-outline-success border-0" onclick="unlockAdmin()">
-                    <i class="bi bi-shield-lock-fill"></i> Login Admin
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <div id="adminFormSection" class="card p-3 mb-4 border-0 shadow-sm" style="border-radius: 20px;">
-        <div id="lockOverlay" class="lock-overlay">
-            <i class="bi bi-lock-fill fs-1 text-success"></i>
-            <p class="fw-bold text-success mt-2">Input Terkunci</p>
-            <button class="btn btn-success btn-sm px-4" onclick="unlockAdmin()">Buka Akses Admin</button>
-        </div>
-
-        <h6 class="fw-bold mb-3 text-success small">Input Transaksi (Otomatis)</h6>
+    <div class="card p-3 mb-3 shadow-sm border-0" style="border-radius: 15px;">
         <form id="goroForm">
-            <div class="mb-2">
-                <select id="jenis" class="form-select form-select-sm border-success" required>
-                    <option value="KELUAR">PENJUALAN (Gunakan Harga Jual)</option>
-                    <option value="MASUK">RESTOK (Gunakan Harga Modal)</option>
-                </select>
-            </div>
-            <div class="mb-2">
-                <select id="merk" class="form-select form-select-sm" required>
-                    <option value="">-- Pilih Produk --</option>
-                </select>
-            </div>
+            <select id="jenis" class="form-select mb-2" required>
+                <option value="KELUAR">PENJUALAN</option>
+                <option value="MASUK">RESTOK</option>
+            </select>
+            <select id="merk" class="form-select mb-2" required>
+                <option value="">-- Pilih Produk --</option>
+            </select>
             <div class="row g-2 mb-2">
-                <div class="col-6"><input type="number" id="qty" class="form-control form-control-sm" placeholder="Qty" required></div>
-                <div class="col-6"><input type="number" id="harga" class="form-control form-control-sm" placeholder="Harga Satuan" required></div>
+                <div class="col-6"><input type="number" id="qty" class="form-control" placeholder="Qty" required></div>
+                <div class="col-6"><input type="number" id="harga" class="form-control" placeholder="Harga"></div>
             </div>
-            <button type="submit" id="btnSubmit" class="btn btn-goro">SIMPAN KE DATABASE</button>
-            <div id="loader" class="text-center mt-2"><div class="spinner-border spinner-border-sm text-success"></div> <small>Mengirim data...</small></div>
-            <button type="button" class="btn btn-link btn-sm w-100 text-danger mt-2" onclick="lockAdmin()">Keluar Admin</button>
+            <button type="submit" id="btnSubmit" class="btn btn-goro">SIMPAN DATA</button>
+            <div id="loader" class="text-center mt-2"><div class="spinner-border text-success"></div></div>
         </form>
     </div>
 
-    <h6 class="fw-bold mb-2 small"><i class="bi bi-box-seam me-1"></i>Daftar Stok Realtime</h6>
+    <h6 class="fw-bold px-2">Sisa Stok</h6>
     <div class="stok-grid" id="stokDisplay"></div>
 </div>
 
 <script>
-    // URL DATABASE ANDA
     const scriptURL = 'https://script.google.com/macros/s/AKfycbx1U5d7pCB8DiQ-QNAMIFul_73XhSPAwfIaDdGCq_ywH-YTZr1qGx9mFXt1mw8CYBVW/exec';
     const urlTransaksi = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR5BGKe19SOhgCUF7hrI9ypVYiYlU8Q6wU6Kng0w_QsTHE0k9uljMBehj-5h5hXNVjjnC4ESkYwtpvx/pub?gid=0&single=true&output=csv";
     const urlStok = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR5BGKe19SOhgCUF7hrI9ypVYiYlU8Q6wU6Kng0w_QsTHE0k9uljMBehj-5h5hXNVjjnC4ESkYwtpvx/pub?gid=1870947140&single=true&output=csv";
-    const ADMIN_PIN = "1234";
 
-    let dataHargaGlobal = {}; // Untuk simpan harga otomatis
+    let dataHarga = {};
 
-    async function fetchCSV(url) {
-        const response = await fetch(url + '&t=' + new Date().getTime());
-        const data = await response.text();
-        return data.split("\n").map(row => row.split(","));
-    }
+    async function init() {
+        const resT = await fetch(urlTransaksi + '&t=' + Date.now());
+        const resS = await fetch(urlStok + '&t=' + Date.now());
+        const txtT = await resT.text();
+        const txtS = await resS.text();
 
-    async function initApp() {
-        const [dT, dS] = await Promise.all([fetchCSV(urlTransaksi), fetchCSV(urlStok)]);
+        // Hitung Saldo (Logika Ringan)
+        let saldo = 0;
+        txtT.split("\n").slice(1).forEach(r => {
+            const c = r.split(",");
+            const total = parseInt((c[5]||"0").replace(/[^0-9]/g,"")) || 0;
+            if(c[1]?.includes("KELUAR")) saldo += total;
+            if(c[1]?.includes("MASUK")) saldo -= total;
+        });
+        document.getElementById('saldoKas').innerText = 'Rp ' + saldo.toLocaleString('id-ID');
 
-        // 1. HITUNG SALDO (Kolom F Transaksi)
-        let totalSaldo = 0;
-        dT.slice(1).forEach(row => {
-            if(row[1]) {
-                const jenis = row[1].replace(/"/g, '').trim();
-                const total = parseInt((row[5]||"0").replace(/[^0-9-]/g, '')) || 0;
-                if(jenis === "KELUAR") totalSaldo += total;
-                if(jenis === "MASUK") totalSaldo -= total;
+        // Render Stok & Harga
+        let sHtml = ""; let dHtml = '<option value="">-- Pilih Produk --</option>';
+        txtS.split("\n").slice(1).forEach(r => {
+            const c = r.split(",");
+            if(c[0]) {
+                const nama = c[0].replace(/"/g,"").trim();
+                dataHarga[nama] = { m: c[1]||0, j: c[6]||0 };
+                sHtml += `<div class="stok-card"><div>${nama}</div><b class="text-success">${c[5]||0}</b></div>`;
+                dHtml += `<option value="${nama}">${nama}</option>`;
             }
         });
-        document.getElementById('saldoKas').innerText = 'Rp ' + totalSaldo.toLocaleString('id-ID');
-
-        // 2. TAMPILKAN STOK & AMBIL DATA HARGA
-        let htmlStok = "";
-        let htmlDrop = '<option value="">-- Pilih Produk --</option>';
-        dS.slice(1).forEach(row => {
-            if(row[0]) {
-                const nama = row[0].replace(/"/g, '').trim();
-                const hargaModal = parseInt((row[1]||"0").replace(/[^0-9]/g, '')) || 0; // Kolom B
-                const sisa = row[5] || "0"; // Kolom F
-                const hargaJual = parseInt((row[6]||"0").replace(/[^0-9]/g, '')) || 0; // Kolom G
-
-                // Simpan ke memori aplikasi
-                dataHargaGlobal[nama] = { modal: hargaModal, jual: hargaJual };
-
-                htmlStok += `<div class="stok-card"><p class="stok-nama">${nama}</p><p class="stok-angka">${sisa}</p></div>`;
-                htmlDrop += `<option value="${nama}">${nama}</option>`;
-            }
-        });
-        document.getElementById('stokDisplay').innerHTML = htmlStok;
-        document.getElementById('merk').innerHTML = htmlDrop;
-        document.getElementById('marqueeStatus').innerText = "Database Terhubung & Sinkron";
+        document.getElementById('stokDisplay').innerHTML = sHtml;
+        document.getElementById('merk').innerHTML = dHtml;
     }
 
-    // FUNGSI HARGA OTOMATIS
-    function updateHargaOtomatis() {
-        const merk = document.getElementById('merk').value;
-        const jenis = document.getElementById('jenis').value;
-        const inputHarga = document.getElementById('harga');
+    document.getElementById('merk').onchange = document.getElementById('jenis').onchange = () => {
+        const m = document.getElementById('merk').value;
+        const j = document.getElementById('jenis').value;
+        if(m && dataHarga[m]) document.getElementById('harga').value = (j==="KELUAR" ? dataHarga[m].j : dataHarga[m].m).replace(/[^0-9]/g,"");
+    };
 
-        if (merk && dataHargaGlobal[merk]) {
-            if (jenis === "KELUAR") {
-                inputHarga.value = dataHargaGlobal[merk].jual;
-            } else {
-                inputHarga.value = dataHargaGlobal[merk].modal;
-            }
-        }
-    }
-
-    document.getElementById('merk').addEventListener('change', updateHargaOtomatis);
-    document.getElementById('jenis').addEventListener('change', updateHargaOtomatis);
-
-    function unlockAdmin() {
-        if (prompt("Masukkan PIN Admin:") === ADMIN_PIN) {
-            document.getElementById('lockOverlay').style.display = 'none';
-        } else { alert("PIN Salah!"); }
-    }
-
-    function lockAdmin() { document.getElementById('lockOverlay').style.display = 'flex'; }
-
-    document.getElementById('goroForm').addEventListener('submit', function(e) {
+    document.getElementById('goroForm').onsubmit = (e) => {
         e.preventDefault();
         document.getElementById('btnSubmit').style.display = 'none';
         document.getElementById('loader').style.display = 'block';
 
         fetch(scriptURL, {
             method: 'POST',
+            mode: 'no-cors',
             body: JSON.stringify({
                 jenis: document.getElementById('jenis').value,
                 merk: document.getElementById('merk').value,
                 qty: document.getElementById('qty').value,
                 harga: document.getElementById('harga').value
             })
-        })
-        .then(() => { alert("Data Tersimpan ke Spreadsheet!"); location.reload(); })
-        .catch(() => { 
-            alert("Gagal Kirim Data!"); 
-            document.getElementById('btnSubmit').style.display = 'block'; 
-            document.getElementById('loader').style.display = 'none'; 
+        }).then(() => {
+            alert("Berhasil!");
+            location.reload();
+        }).catch(() => {
+            alert("Gagal, coba lagi");
+            document.getElementById('btnSubmit').style.display = 'block';
+            document.getElementById('loader').style.display = 'none';
         });
-    });
+    };
 
-    window.onload = initApp;
+    init();
 </script>
 </body>
 </html>
